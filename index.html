@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfólio - Breno Martins</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+    body { background: #0d0d0d; color: #ffffff; line-height: 1.6; }
+    header { background: #111; padding: 20px; position: fixed; top: 0; width: 100%; z-index: 100; box-shadow: 0 2px 5px rgba(0,0,0,0.6); }
+    header nav { display: flex; justify-content: space-between; align-items: center; max-width: 1100px; margin: auto; }
+    header nav a { color: #fff; margin-left: 20px; text-decoration: none; font-size: 1rem; transition: 0.3s; }
+    header nav a:hover { color: #e50914; }
+    .hero { text-align: center; padding: 160px 20px 100px; background: linear-gradient(135deg, #121212, #1e1e1e); }
+    .hero h1 { font-size: 3rem; color: #e50914; }
+    .hero p { font-size: 1.2rem; max-width: 600px; margin: 20px auto; }
+    .section { max-width: 1100px; margin: 60px auto; padding: 20px; }
+    h2.section-title { font-size: 2rem; margin-bottom: 20px; color: #e50914; }
+    .skills, .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+    .card {
+      background: #1a1a1a;
+      padding: 20px;
+      border-radius: 10px;
+      transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+      border: 1px solid #333;
+      cursor: default;
+      position: relative;
+    }
+    /* project cards clickable appearance */
+    .project-card { cursor: pointer; }
+    .project-card:hover { transform: translateY(-6px); border-color: #e50914; box-shadow: 0 8px 20px rgba(0,0,0,0.4); }
+    .card h3 { margin-bottom: 8px; }
+    .card p { color: #ddd; }
+    footer { margin-top: 50px; text-align: center; padding: 20px; background: #111; color: #888; }
+    @media (max-width: 600px) { .hero h1 { font-size: 2.2rem; } .hero p { font-size: 1rem; } }
+
+    /* Modal (popup) */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 16px;
+    }
+    .modal-overlay.active { display: flex; }
+    .modal {
+      background: #121212;
+      color: #fff;
+      border-radius: 12px;
+      padding: 22px;
+      max-width: 520px;
+      width: 100%;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.6);
+      border: 1px solid #2a2a2a;
+    }
+    .modal h4 { margin-bottom: 8px; color: #e50914; }
+    .modal p { margin-bottom: 18px; color: #ddd; }
+    .modal .buttons { display:flex; gap: 10px; justify-content: flex-end; flex-wrap:wrap; }
+    .btn {
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .btn-primary {
+      background: #e50914; color: #fff;
+      box-shadow: 0 6px 18px rgba(233,9,20,0.18);
+    }
+    .btn-secondary {
+      background: transparent; color: #ddd;
+      border: 1px solid #333;
+    }
+    .btn:focus { outline: 3px solid rgba(229,9,20,0.18); }
+
+    /* small helper for timestamp lines in project cards */
+    .meta { margin-top: 10px; color: #aaa; font-size: .9rem; }
+
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo">Breno.dev</div>
+      <div>
+        <a href="#sobre">Sobre</a>
+        <a href="#skills">Skills</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#contato">Contato</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Olá, eu sou o Breno</h1>
+    <p>Desenvolvedor Back-End apaixonado por tecnologia, sempre buscando evoluir e aprender novas ferramentas e linguagens.</p>
+  </section>
+
+  <section class="section" id="sobre">
+    <h2 class="section-title">Sobre mim</h2>
+    <p>
+      Sou um desenvolvedor focado em Back-End, com maior experiência em Java, mas sempre disposto a aprender outras áreas como Front-End ou Full Stack.
+      Gosto de criar projetos para evoluir minhas habilidades e entender novas tecnologias.
+    </p>
+  </section>
+
+  <section class="section" id="skills">
+    <h2 class="section-title">Skills</h2>
+    <div class="skills">
+        <div class="card">Java</div>
+        <div class="card">Spring Boot</div>
+        <div class="card">MySQL, PostgreSQL e H2</div>
+        <div class="card">HTML & CSS</div>
+        <div class="card">JavaScript</div>
+        <div class="card">Git & GitHub</div>
+        <div class="card">Inglês Fluente</div>
+        <div class="card">Mandarim Iniciante</div>
+    </div>
+  </section>
+
+  <section class="section" id="projetos">
+    <h2 class="section-title">Projetos</h2>
+    <div class="projects">
+      <!-- adicione data-url com o repo correspondente -->
+      <div class="card project-card" data-url="https://github.com/Berneos/Site-Netflix" data-title="Site Netflix">
+        <h3>Site Netflix</h3>
+        <p>Projeto inspirado na Netflix, usando HTML, CSS, PHP e MySQL.</p>
+        <div class="meta">Feito em 2023</div>
+      </div>
+
+      <div class="card project-card" data-url="https://github.com/Berneos/ControleDeAcessoTCC" data-title="TCC - Sistema de Controle de Acesso">
+        <h3>TCC - Sistema de Controle de Acesso</h3>
+        <p>Desenvolvido com Java, Spring Boot e Hibernate. Sistema de Controle de Acesso versátil para diversas empresas.</p>
+        <div class="meta">Feito em 2025</div>
+      </div>
+
+      <div class="card project-card" data-url="https://github.com/Berneos/absolutemovies" data-title="APP IAbsolute Cinema">
+        <h3>APP IAbsolute Cinema</h3>
+        <p>App android PWA que utiliza IA para recomendar filmes para o usuário com base em seus gostos pessoais.</p>
+        <div class="meta">Feito em 2025</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contato">
+    <h2 class="section-title">Contato</h2>
+    <p>Email: <strong>brenomartins880@gmail.com</strong></p>
+    <p>LinkedIn: <strong><a href="https://linkedin.com/in/brenomartinsdev" style="color: white;">linkedin.com/in/brenomartinsdev</a></strong></p>
+    <p>GitHub: <strong><a href="https://github.com/Berneos" style="color: white;">github.com/Berneos</a></strong></p>
+  </section>
+
+  <footer>
+    © 2025 Breno Martins — Todos os direitos reservados.
+  </footer>
+
+  <!-- Modal markup -->
+  <div id="projectModal" class="modal-overlay" role="dialog" aria-hidden="true" aria-labelledby="modalTitle">
+    <div class="modal" role="document">
+      <h4 id="modalTitle">Abrir repositório</h4>
+      <p id="modalText">Você quer abrir este projeto no GitHub?</p>
+      <div class="buttons" style="margin-top:8px;">
+        <button id="cancelBtn" class="btn btn-secondary" type="button">Cancelar</button>
+        <button id="openBtn" class="btn btn-primary" type="button">Abrir no GitHub</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // elementos
+      const modalOverlay = document.getElementById('projectModal');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalText = document.getElementById('modalText');
+      const openBtn = document.getElementById('openBtn');
+      const cancelBtn = document.getElementById('cancelBtn');
+
+      // pegar todos os cards de projeto
+      const projectCards = document.querySelectorAll('.project-card');
+
+      let currentUrl = null;
+
+      // função para abrir modal com dados
+      function openModal(title, url) {
+        currentUrl = url;
+        modalTitle.textContent = title;
+        modalText.textContent = `Deseja abrir o repositório "${title}" no GitHub?`;
+        modalOverlay.classList.add('active');
+        modalOverlay.setAttribute('aria-hidden', 'false');
+        // foco no botão abrir para acessibilidade
+        openBtn.focus();
+        // bloquear scroll no body
+        document.body.style.overflow = 'hidden';
+      }
+
+      // função para fechar
+      function closeModal() {
+        modalOverlay.classList.remove('active');
+        modalOverlay.setAttribute('aria-hidden', 'true');
+        currentUrl = null;
+        document.body.style.overflow = ''; // restaura scroll
+      }
+
+      // adicionar listeners nos cards
+      projectCards.forEach(card => {
+        card.addEventListener('click', function (e) {
+          // evita cliques em elementos interativos internos se houver
+          const url = card.getAttribute('data-url');
+          const title = card.getAttribute('data-title') || 'Projeto';
+          if (!url) return;
+          openModal(title, url);
+        });
+
+        // também permitir keyboard (Enter/Space) para acessibilidade
+        card.setAttribute('tabindex', '0');
+        card.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            const url = card.getAttribute('data-url');
+            const title = card.getAttribute('data-title') || 'Projeto';
+            if (!url) return;
+            openModal(title, url);
+          }
+        });
+      });
+
+      // ação do botão abrir
+      openBtn.addEventListener('click', function () {
+        if (!currentUrl) return closeModal();
+        // abre em nova aba com segurança
+        window.open(currentUrl, '_blank', 'noopener,noreferrer');
+        closeModal();
+      });
+
+      // cancelar
+      cancelBtn.addEventListener('click', closeModal);
+
+      // fechar clicando fora da modal (no overlay)
+      modalOverlay.addEventListener('click', function (e) {
+        if (e.target === modalOverlay) closeModal();
+      });
+
+      // fechar com Esc
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modalOverlay.classList.contains('active')) {
+          closeModal();
+        }
+      });
+
+      // comportamento responsivo: manter foco dentro do modal (trap básico)
+      document.addEventListener('focus', function (event) {
+        if (!modalOverlay.classList.contains('active')) return;
+        if (!modalOverlay.contains(event.target)) {
+          // manda foco de volta para abrir botão
+          openBtn.focus();
+        }
+      }, true);
+    })();
+  </script>
+</body>
+</html>
